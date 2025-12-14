@@ -1,0 +1,287 @@
+<!DOCTYPE html> <!-- Fortæller browseren at det er HTML5 -->
+<html lang="da"> <!-- Sproget på siden er dansk -->
+<head>
+    <meta charset="UTF-8"> 
+    <title>Instagram Quiz</title>
+    <style>
+        /* Styling af hele siden */
+        body {
+            background: linear-gradient(to right, #833AB4, #FD1D1D, #FCAF45);  /* Instagram gradient baggrund */
+            padding: 20px;  /* Luft omkring hele siden */
+            margin: 0;  /* Fjerner standard margin */
+        }
+
+        /* Den hvide boks som indeholder quizzen */
+        .container {
+            background: white;  
+            max-width: 600px;  
+            margin: 50px auto;  /* Centrerer boksen på siden */
+            padding: 30px;  
+            border-radius: 15px;  
+        }
+
+        /* Overskriften "Instagram Quiz" */
+        h1 {
+            text-align: center;  
+            color: #333;  /* Mørk grå farve */
+        }
+
+        /* Underteksten */
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Spørgsmålsoverskrifter */
+        h2 {
+            color: #833AB4;  /* Instagram lilla farve */
+            font-size: 18px;  
+            margin-top: 25px;  
+            margin-bottom: 15px;  
+        }
+
+        /* De svarmuligheder der er */
+        label {
+            display: block;  /* Hver svarmulighed på sin egen linje */
+            padding: 12px; 
+            margin: 8px 0;  
+            background: #f9f9f9; 
+            border: 2px solid #ddd;  /* Grå kant */
+            border-radius: 8px;  /* Runde hjørner */
+            cursor: pointer;  /* Hånd-ikon ved hover */
+        }
+
+        /* Når musen holder over en label */
+        label:hover {
+            background: #f0f0f0;  /* Mørkere grå baggrund */
+        }
+
+        /* Checkboksene */
+        input[type="checkbox"] {
+            margin-right: 10px;  
+        }
+
+        /* "Tjek svar" knappen */
+        .tjekKnap {
+            background: linear-gradient(to right, #833AB4, #FD1D1D);  /* Instagram gradient */
+            color: white;  
+            padding: 15px 30px;  /* Gør knappen større */
+            font-size: 16px;  /* Tekststørrelse */
+            border: none;  /* Fjerner den sorte kant om knappen */
+            border-radius: 8px;  
+            cursor: pointer; 
+            display: block;  /* Knappen på sin egen linje */
+            margin: 30px auto;  /* Centrerer knappen */
+            font-weight: bold; 
+        }
+
+        /* Når musen holder over knappen */
+        .tjekKnap:hover {
+            opacity: 0.9;  /* Lidt mere gennemsigtig end før */
+        }
+    </style>
+
+    <script>
+        /* Funktion som tjekker svar og farver labels */
+        function respons() {
+            // Første spørgsmål - Adgangskode
+            let lange = document.getElementById("lange");
+            let store = document.getElementById("store");
+            let personlige = document.getElementById("personlige");
+
+            let langelabel = document.getElementById("langelabel");
+            let storelabel = document.getElementById("storelabel");
+            let personligelabel = document.getElementById("personligelabel");
+
+            // Kun "personlige" er korrekt → grøn
+            if (lange.checked) {
+                langelabel.style.color = "red";
+            } else {
+                langelabel.style.color = "black";
+            }
+
+            if (store.checked) {
+                storelabel.style.color = "red";
+            } else {
+                storelabel.style.color = "black";
+            }
+
+            if (personlige.checked) {
+                personligelabel.style.color = "green";
+            } else {
+                personligelabel.style.color = "red";
+            }
+
+
+            // Andet spørgsmål - Hvad skal du aldrig gøre
+            let mistænkelige = document.getElementById("mistænkelige");
+            let poste = document.getElementById("poste");
+            let følge = document.getElementById("følge");
+
+            let mistænkeligelabel = document.getElementById("mistænkeligelabel");
+            let postelabel = document.getElementById("postelabel");
+            let følgelabel = document.getElementById("følgelabel");
+
+            // Kun "mistænkelige" er korrekt → grøn
+            if (mistænkelige.checked) {
+                mistænkeligelabel.style.color = "green";
+            } else {
+                mistænkeligelabel.style.color = "red";
+            }
+
+            if (poste.checked) {
+                postelabel.style.color = "red";
+            } else {
+                postelabel.style.color = "black";
+            }
+
+            if (følge.checked) {
+                følgelabel.style.color = "red";
+            } else {
+                følgelabel.style.color = "black";
+            }
+
+
+            // Tredje spørgsmål - Sikker profil
+            let slette = document.getElementById("slette");
+            let privat = document.getElementById("privat");
+            let gamle = document.getElementById("gamle");
+
+            let slettelabel = document.getElementById("slettelabel");
+            let privatlabel = document.getElementById("privatlabel");
+            let gammlelabel = document.getElementById("gammlelabel");
+
+            // Kun "privat" er korrekt → grøn
+            if (slette.checked) {
+                slettelabel.style.color = "red";
+            } else {
+                slettelabel.style.color = "black";
+            }
+
+            if (privat.checked) {
+                privatlabel.style.color = "green";
+            } else {
+                privatlabel.style.color = "red";
+            }
+
+            if (gamle.checked) {
+                gammlelabel.style.color = "red";
+            } else {
+                gammlelabel.style.color = "black";
+            }
+
+
+            // Fjerde spørgsmål - Opdatering
+            let design = document.getElementById("design");
+            let følgere = document.getElementById("følgere");
+            let sikkerhed = document.getElementById("sikkerhed");
+
+            let designlabel = document.getElementById("designlabel");
+            let følgerelabel = document.getElementById("følgerelabel");
+            let sikkerhedlabel = document.getElementById("sikkerhedlabel");
+
+            // Kun "sikkerhed" er korrekt → grøn
+            if (design.checked) {
+                designlabel.style.color = "red";
+            } else {
+                designlabel.style.color = "black";
+            }
+
+            if (følgere.checked) {
+                følgerelabel.style.color = "red";
+            } else {
+                følgerelabel.style.color = "black";
+            }
+
+            if (sikkerhed.checked) {
+                sikkerhedlabel.style.color = "green";
+            } else {
+                sikkerhedlabel.style.color = "red";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Instagram Quiz</h1>
+        <p class="subtitle">Test din viden om Instagram</p>
+
+        <!-- Spørgsmål 1 -->
+        <h2>1. Hvad skal du undgå i din adgangskode?</h2>
+        <label id="langelabel">
+            <input type="checkbox" id="lange">
+            Lange ord
+        </label>
+
+        <label id="storelabel">
+            <input type="checkbox" id="store">
+            Store bogstaver
+        </label>
+
+        <label id="personligelabel">
+            <input type="checkbox" id="personlige">
+            At have personlige oplysninger, så kodeordet lettere kan regnes ud
+        </label>
+
+
+        <!-- Spørgsmål 2 -->
+        <h2>2. Hvad skal du aldrig gøre på Instagram?</h2>
+        <label id="mistænkeligelabel">
+            <input type="checkbox" id="mistænkelige">
+            Handle på mistænkelige beskeder
+        </label>
+
+        <label id="postelabel">
+            <input type="checkbox" id="poste">
+            Poste billeder
+        </label>
+
+        <label id="følgelabel">
+            <input type="checkbox" id="følge">
+            Følge flere end der følger en selv
+        </label>
+
+
+        <!-- Spørgsmål 3 -->
+        <h2>3. Hvad kan du gøre for at din profil er mere sikker?</h2>
+        <label id="slettelabel">
+            <input type="checkbox" id="slette">
+            Slette den
+        </label>
+
+        <label id="privatlabel">
+            <input type="checkbox" id="privat">
+            Gøre den privat
+        </label>
+
+        <label id="gammlelabel">
+            <input type="checkbox" id="gamle">
+            Slette gamle billeder
+        </label>
+
+
+        <!-- Spørgsmål 4 -->
+        <h2>4. Hvorfor skal du opdatere appen regelmæssigt?</h2>
+        <label id="designlabel">
+            <input type="checkbox" id="design">
+            For at få det nyeste design
+        </label>
+
+        <label id="følgerelabel">
+            <input type="checkbox" id="følgere">
+            For at få flere følgere
+        </label>
+
+        <label id="sikkerhedlabel">
+            <input type="checkbox" id="sikkerhed">
+            For at få de nyeste sikkerhedsopdateringer 
+        </label>
+
+
+        <!-- Knap der tjekker svar -->
+        <button class="tjekKnap" onclick="respons()">Tjek svar</button>
+    </div>
+</body>
+</html>
